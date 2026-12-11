@@ -1,0 +1,11 @@
+{
+  "name": "BUS MASTER 3D Bus Driving Simulator",
+  "short_name": "BUS MASTER",
+  "description": "A simple 3D bus driving simulator",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#10243a",
+  "theme_color": "#10243a",
+  "icons": []
+}

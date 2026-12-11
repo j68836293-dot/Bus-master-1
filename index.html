@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="BUS MASTER 3D Bus Driving Simulator">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BUS MASTER</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#87b8d9;font-family:system-ui,Arial;color:white;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.panel{background:#071827cc;border:1px solid #ffffff30;border-radius:14px;padding:9px 13px;backdrop-filter:blur(5px);text-shadow:0 1px 2px #000}
+#brand{font-weight:900;letter-spacing:1.5px;font-size:18px}#speed{font-size:24px;font-weight:900}#unit{font-size:11px;color:#c9d8e8}
+#help{position:absolute;top:72px;left:12px;background:#071827aa;padding:7px 10px;border-radius:9px;font-size:12px}
+#controls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;gap:12px}
+.group{display:flex;gap:10px;align-items:end}.ctrl{width:66px;height:66px;border:2px solid #ffffff88;border-radius:18px;background:#102b45dd;color:white;font-size:25px;font-weight:800;box-shadow:0 4px 0 #071827;touch-action:none;user-select:none}
+.ctrl:active,.ctrl.on{background:#1684c7;transform:translateY(2px);box-shadow:0 2px 0 #071827}
+.pedal{width:74px;height:82px;font-size:13px;line-height:1.2}.pedal b{font-size:24px;display:block}
+#message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#071827dd;padding:15px 20px;border-radius:14px;text-align:center;max-width:85%;display:none}
+#footer{position:absolute;bottom:108px;left:50%;transform:translateX(-50%);font-size:11px;color:#fff;background:#07182799;padding:5px 9px;border-radius:8px;white-space:nowrap}
+@media(min-width:800px){.ctrl{width:76px;height:76px}.pedal{height:90px;width:88px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="top">
+ <div class="panel"><div id="brand">🚌 BUS MASTER</div><div style="font-size:10px;color:#c9d8e8">3D BUS DRIVING · V1.0</div></div>
+ <div class="panel" style="text-align:right"><div><span id="speed">0</span> <span id="unit">KM/H</span></div><div style="font-size:10px;color:#c9d8e8">SPEED</div></div>
+</div>
+<div id="help">Hold ▲ to accelerate · Hold ▼ to brake</div>
+<div id="footer">Landscape mode gives a better driving view</div>
+<div id="controls">
+ <div class="group"><button class="ctrl" id="left" aria-label="Steer left">◀</button><button class="ctrl" id="right" aria-label="Steer right">▶</button></div>
+ <div class="group"><button class="ctrl pedal" id="brake"><b>▼</b>BRAKE</button><button class="ctrl pedal" id="gas"><b>▲</b>GAS</button></div>
+</div>
+<div id="message">BUS MASTER<br>Loading 3D world…</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
